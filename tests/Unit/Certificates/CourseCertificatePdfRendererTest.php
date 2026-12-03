@@ -41,5 +41,5 @@ test('pdf renderer returns binary output for valid template', function (): void 
     expect($binary)->toBeString();
     expect(strlen($binary))->toBeGreaterThan(100);
 
-    @unlink($templatePath);
+    \Illuminate\Support\Facades\File::delete($templatePath);
 });

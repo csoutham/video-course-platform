@@ -102,7 +102,7 @@ class CourseCertificateService
         $stream = $disk->readStream($course->certificate_template_path);
 
         if (! is_resource($stream)) {
-            @unlink($tempFile);
+            \Illuminate\Support\Facades\File::delete($tempFile);
             throw new \RuntimeException('Unable to read certificate template.');
         }
 
@@ -110,7 +110,7 @@ class CourseCertificateService
 
         if (! is_resource($target)) {
             fclose($stream);
-            @unlink($tempFile);
+            \Illuminate\Support\Facades\File::delete($tempFile);
             throw new \RuntimeException('Unable to prepare certificate template stream.');
         }
 
@@ -122,7 +122,7 @@ class CourseCertificateService
             $verifyUrl = URL::route('certificates.verify', ['code' => $certificate->verification_code]);
             return $this->pdfRenderer->render($certificate, $course, $tempFile, $verifyUrl);
         } finally {
-            @unlink($tempFile);
+            \Illuminate\Support\Facades\File::delete($tempFile);
         }
     }
 

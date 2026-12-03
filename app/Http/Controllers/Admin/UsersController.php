@@ -85,7 +85,7 @@ class UsersController extends Controller
 
                 $completed = $rows->where('status', 'completed')->count();
                 $inProgress = $rows->where('status', 'in_progress')->count();
-                $avgPercent = $rows->count() > 0
+                $avgPercent = $rows->isNotEmpty()
                     ? (int) round($rows->avg('percent_complete') ?? 0)
                     : 0;
                 $lastViewedAt = $rows
